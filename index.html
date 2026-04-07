@@ -1,0 +1,597 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr.Feridun Karadağ Solunum Fonksiyonları Test Değerlendirme Sistemi</title>
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiRHIuRmVyaWR1biBLYXJhZGHEn8WnIFNvbHVudW0gRm9ua3NpeW9ubGFyxLEgVGVzdCBEZcSfZXJsZW5kaXJtZSBTaXN0ZW1pIiwic2hvcnRfbmFtZSI6IkRya2FyYWRhZyBTRlQgRGVvxJ9lbGVuZGlybWVzaSIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMWYyOTM3IiwidGhlbWVfY29sb3IiOiIjMTk3NmMyIn0=">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .input-group:focus-within label {
+            color: #1976c2;
+        }
+        .input-group:focus-within input {
+            border-color: #1976c2;
+            box-shadow: 0 0 0 3px rgba(25, 118, 194, 0.1);
+        }
+        .result-card {
+            transition: all 0.3s ease;
+        }
+        .result-card:hover {
+            transform: translateY(-2px);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+        }
+        .pattern-bg {
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="gradient-bg pattern-bg min-h-screen text-gray-800">
+    <div class="container mx-auto px-4 py-6 max-w-6xl">
+        <!-- Header -->
+        <header class="text-center mb-8 animate-fade-in">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-600 rounded-2xl mb-4 shadow-lg">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-white mb-2">Dr.Feridun Karadağ Solunum Fonksiyonları Test Değerlendirme Sistemi</h1>
+            <p class="text-gray-400">Kapsamlı Değerlendirme Sistemi</p>
+        </header>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+            <!-- Input Form -->
+            <div class="glass-panel rounded-2xl p-6 shadow-xl animate-fade-in" style="animation-delay: 0.1s;">
+                <h2 class="text-xl font-semibold text-gray-800 mb-6 flex items-center">
+                    <span class="w-8 h-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mr-3 text-sm font-bold">1</span>
+                    Hasta Bilgileri ve Parametreler
+                </h2>
+
+                <form id="sftForm" class="space-y-4">
+                    <!-- Demographics -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Yaş</label>
+                            <input type="number" id="age" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none transition-all" placeholder="25" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Cinsiyet</label>
+                            <select id="gender" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none transition-all bg-white">
+                                <option value="male">Erkek</option>
+                                <option value="female">Kadın</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Boy (cm)</label>
+                            <input type="number" id="height" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none transition-all" placeholder="175" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Ağırlık (kg)</label>
+                            <input type="number" id="weight" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none transition-all" placeholder="70" required>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-200 my-4"></div>
+
+                    <!-- Spirometry -->
+                    <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Spirometre Değerleri</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block text-sm font-medium text-gray-600 mb-1">FEV₁ (L)</label>
+                            <input type="number" step="0.01" id="fev1" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none transition-all" placeholder="3.5" required>
+                            <span class="text-xs text-gray-400">Zorlu Ekspirasyon Volümü</span>
+                        </div>
+                        <div class="input-group">
+                            <label class="block text-sm font-medium text-gray-600 mb-1">FVC (L)</label>
+                            <input type="number" step="0.01" id="fvc" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none transition-all" placeholder="4.2" required>
+                            <span class="text-xs text-gray-400">Zorlu Vital Kapasite</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block text-sm font-medium text-gray-600 mb-1">FEV₁/FVC (%)</label>
+                            <input type="number" step="0.1" id="ratio" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none transition-all" placeholder="83.3">
+                            <span class="text-xs text-gray-400">Otomatik hesaplanır</span>
+                        </div>
+                        <div class="input-group">
+                            <label class="block text-sm font-medium text-gray-600 mb-1">PEF (L/s)</label>
+                            <input type="number" step="0.1" id="pef" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none transition-all" placeholder="8.5">
+                            <span class="text-xs text-gray-400">Pik Ekspiratuvar Akım</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-200 my-4"></div>
+
+                    <!-- Diffusion -->
+                    <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Difüzyon ve Hacim</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block text-sm font-medium text-gray-600 mb-1">DLCO (mL/min/mmHg)</label>
+                            <input type="number" step="0.1" id="dlco" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none transition-all" placeholder="25.0">
+                            <span class="text-xs text-gray-400">Karbon Monoksit Difüzyonu</span>
+                        </div>
+                        <div class="input-group">
+                            <label class="block text-sm font-medium text-gray-600 mb-1">TLC (L)</label>
+                            <input type="number" step="0.1" id="tlc" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none transition-all" placeholder="6.0">
+                            <span class="text-xs text-gray-400">Total Akciğer Kapasitesi</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block text-sm font-medium text-gray-600 mb-1">RV (L)</label>
+                            <input type="number" step="0.1" id="rv" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none transition-all" placeholder="1.5">
+                            <span class="text-xs text-gray-400">Rezidüel Volüm</span>
+                        </div>
+                        <div class="input-group">
+                            <label class="block text-sm font-medium text-gray-600 mb-1">FRC (L)</label>
+                            <input type="number" step="0.1" id="frc" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none transition-all" placeholder="2.5">
+                            <span class="text-xs text-gray-400">Fonksiyonel Rezidüel Kapasite</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-all transform hover:scale-[1.02] shadow-lg mt-6">
+                        Değerlendirmeyi Başlat
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Panel -->
+            <div id="resultsPanel" class="space-y-4 hidden">
+                <!-- Summary Card -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl animate-fade-in">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                        <span class="w-8 h-8 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mr-3 text-sm font-bold">2</span>
+                        Değerlendirme Özeti
+                    </h2>
+                    
+                    <div id="primaryDiagnosis" class="mb-4 p-4 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 text-white">
+                        <div class="text-sm opacity-90 mb-1">Ana Tanı</div>
+                        <div class="text-2xl font-bold" id="diagnosisText">Normal Solunum Fonksiyonu</div>
+                        <div class="text-sm mt-2 opacity-90" id="diagnosisConfidence">Güvenilirlik: Yüksek</div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-gray-50 rounded-lg p-3">
+                            <div class="text-2xl font-bold text-gray-800" id="bmiValue">22.9</div>
+                            <div class="text-xs text-gray-500">BMI</div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-3">
+                            <div class="text-2xl font-bold text-gray-800" id="predictedFVC">4.2</div>
+                            <div class="text-xs text-gray-500">Beklenen FVC</div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-3">
+                            <div class="text-2xl font-bold text-gray-800" id="predictedFEV1">3.5</div>
+                            <div class="text-xs text-gray-500">Beklenen FEV₁</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Analysis -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl animate-fade-in" style="animation-delay: 0.1s;">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Detaylı Analiz</h3>
+                    
+                    <div class="space-y-3" id="analysisList">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+
+                <!-- Pattern Recognition -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl animate-fade-in" style="animation-delay: 0.2s;">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Patern Analizi</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-600">Obstrüksiyon Şiddeti</span>
+                                <span class="text-sm font-bold text-gray-800" id="obstructionSeverity">Yok</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div id="obstructionBar" class="bg-green-500 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-600">Restriksiyon Şiddeti</span>
+                                <span class="text-sm font-bold text-gray-800" id="restrictionSeverity">Yok</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div id="restrictionBar" class="bg-blue-500 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-600">Difüzyon Bozukluğu</span>
+                                <span class="text-sm font-bold text-gray-800" id="diffusionSeverity">Yok</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div id="diffusionBar" class="bg-purple-500 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clinical Interpretation -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl animate-fade-in" style="animation-delay: 0.3s;">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Klinik Yorum</h3>
+                    <div id="clinicalText" class="text-gray-600 text-sm leading-relaxed space-y-2">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl animate-fade-in" style="animation-delay: 0.4s;">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Öneriler</h3>
+                    <ul id="recommendationsList" class="space-y-2 text-sm text-gray-600">
+                        <!-- Dynamic content -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="glass-panel rounded-2xl p-12 shadow-xl flex flex-col items-center justify-center text-center animate-fade-in">
+                <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                    <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">Henüz Değerlendirme Yok</h3>
+                <p class="text-gray-500 max-w-xs">Solunum fonksiyon testi değerlerini girerek detaylı analiz ve yorum alabilirsiniz.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm animate-fade-in">
+            <p>Dr.Feridun Karadağ Solunum Fonksiyonları Test Değerlendirme Sistemi v1.0 • GLI-2012 Referans Değerleri</p>
+            <p class="mt-1">Tanı amaçlı değildir, sadece eğitim ve referans içindir.</p>
+        </footer>
+    </div>
+
+    <script>
+        // GLI-2012 Reference Equations (Simplified)
+        function calculatePredictedFEV1(age, height, gender) {
+            const h = height / 100; // meters
+            if (gender === 'male') {
+                return 0.04106 * height - 0.02465 * age - 2.7118;
+            } else {
+                return 0.03417 * height - 0.02584 * age - 1.9084;
+            }
+        }
+
+        function calculatePredictedFVC(age, height, gender) {
+            const h = height / 100;
+            if (gender === 'male') {
+                return 0.05766 * height - 0.02636 * age - 3.7255;
+            } else {
+                return 0.04463 * height - 0.02686 * age - 2.9244;
+            }
+        }
+
+        function calculatePredictedFEV1FVC(age, gender) {
+            if (gender === 'male') {
+                return -0.00099 * age + 0.8601;
+            } else {
+                return -0.00122 * age + 0.8719;
+            }
+        }
+
+        function calculatePredictedDLCO(height, age, gender) {
+            // Simplified DLCO prediction
+            const h = height;
+            if (gender === 'male') {
+                return (0.127 * h) - (0.112 * age) + 8.5;
+            } else {
+                return (0.099 * h) - (0.089 * age) + 6.8;
+            }
+        }
+
+        function calculatePredictedTLC(height, gender) {
+            if (gender === 'male') {
+                return (7.99 * height / 100) - 7.08;
+            } else {
+                return (6.60 * height / 100) - 5.79;
+            }
+        }
+
+        function calculateBMI(weight, height) {
+            return weight / Math.pow(height / 100, 2);
+        }
+
+        // Auto-calculate FEV1/FVC ratio
+        document.getElementById('fev1').addEventListener('input', calculateRatio);
+        document.getElementById('fvc').addEventListener('input', calculateRatio);
+
+        function calculateRatio() {
+            const fev1 = parseFloat(document.getElementById('fev1').value);
+            const fvc = parseFloat(document.getElementById('fvc').value);
+            if (fev1 && fvc) {
+                document.getElementById('ratio').value = ((fev1 / fvc) * 100).toFixed(1);
+            }
+        }
+
+        document.getElementById('sftForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get values
+            const age = parseFloat(document.getElementById('age').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const gender = document.getElementById('gender').value;
+            const fev1 = parseFloat(document.getElementById('fev1').value);
+            const fvc = parseFloat(document.getElementById('fvc').value);
+            const ratio = parseFloat(document.getElementById('ratio').value) || (fev1/fvc*100);
+            const pef = parseFloat(document.getElementById('pef').value);
+            const dlco = parseFloat(document.getElementById('dlco').value);
+            const tlc = parseFloat(document.getElementById('tlc').value);
+            const rv = parseFloat(document.getElementById('rv').value);
+            const frc = parseFloat(document.getElementById('frc').value);
+
+            // Calculate predicted values
+            const predFEV1 = calculatePredictedFEV1(age, height, gender);
+            const predFVC = calculatePredictedFVC(age, height, gender);
+            const predRatio = calculatePredictedFEV1FVC(age, gender) * 100;
+            const predDLCO = dlco ? calculatePredictedDLCO(height, age, gender) : null;
+            const predTLC = tlc ? calculatePredictedTLC(height, gender) : null;
+            const bmi = calculateBMI(weight, height);
+
+            // Calculate percentages
+            const fev1Percent = (fev1 / predFEV1) * 100;
+            const fvcPercent = (fvc / predFVC) * 100;
+            const ratioPercent = (ratio / predRatio) * 100;
+            const dlcoPercent = predDLCO ? (dlco / predDLCO) * 100 : null;
+            const tlcPercent = predTLC ? (tlc / predTLC) * 100 : null;
+
+            // Determine patterns
+            const hasObstruction = ratio < 70 || fev1Percent < 80;
+            const hasRestriction = fvcPercent < 80 && ratio >= 70;
+            const hasMixed = fvcPercent < 80 && ratio < 70;
+            const hasDiffusionImpairment = dlcoPercent && dlcoPercent < 80;
+
+            // Determine severity
+            let obstructionSeverity = 'Yok';
+            let obstructionWidth = '0%';
+            let restrictionSeverity = 'Yok';
+            let restrictionWidth = '0%';
+            let diffusionSeverity = 'Yok';
+            let diffusionWidth = '0%';
+
+            if (hasObstruction) {
+                if (fev1Percent >= 70) { obstructionSeverity = 'Hafif'; obstructionWidth = '25%'; }
+                else if (fev1Percent >= 60) { obstructionSeverity = 'Orta'; obstructionWidth = '50%'; }
+                else if (fev1Percent >= 50) { obstructionSeverity = 'Ağır'; obstructionWidth = '75%'; }
+                else { obstructionSeverity = 'Çok Ağır'; obstructionWidth = '100%'; }
+            }
+
+            if (hasRestriction) {
+                if (fvcPercent >= 70) { restrictionSeverity = 'Hafif'; restrictionWidth = '25%'; }
+                else if (fvcPercent >= 60) { restrictionSeverity = 'Orta'; restrictionWidth = '50%'; }
+                else if (fvcPercent >= 50) { restrictionSeverity = 'Ağır'; restrictionWidth = '75%'; }
+                else { restrictionSeverity = 'Çok Ağır'; restrictionWidth = '100%'; }
+            }
+
+            if (hasDiffusionImpairment) {
+                if (dlcoPercent >= 60) { diffusionSeverity = 'Hafif'; diffusionWidth = '33%'; }
+                else if (dlcoPercent >= 40) { diffusionSeverity = 'Orta'; diffusionWidth = '66%'; }
+                else { diffusionSeverity = 'Ağır'; diffusionWidth = '100%'; }
+            }
+
+            // Determine primary diagnosis
+            let diagnosis = 'Normal Solunum Fonksiyonu';
+            let diagnosisClass = 'from-green-500 to-green-600';
+            
+            if (hasMixed) {
+                diagnosis = 'Miks Tip (Obstrüktif + Restriktif)';
+                diagnosisClass = 'from-red-500 to-red-600';
+            } else if (hasObstruction) {
+                if (hasDiffusionImpairment) {
+                    diagnosis = 'Obstrüktif Patern (DLCO Düşük)';
+                    diagnosisClass = 'from-orange-500 to-red-500';
+                } else {
+                    diagnosis = 'Obstrüktif Patern (DLCO Normal)';
+                    diagnosisClass = 'from-orange-400 to-orange-500';
+                }
+            } else if (hasRestriction) {
+                if (hasDiffusionImpairment) {
+                    diagnosis = 'Restriktif Patern (DLCO Düşük)';
+                    diagnosisClass = 'from-purple-500 to-purple-600';
+                } else {
+                    diagnosis = 'Restriktif Patern (DLCO Normal)';
+                    diagnosisClass = 'from-blue-500 to-blue-600';
+                }
+            } else if (hasDiffusionImpairment) {
+                diagnosis = 'İzole DLCO Düşüklüğü';
+                diagnosisClass = 'from-yellow-500 to-orange-500';
+            }
+
+            // Update UI
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('resultsPanel').classList.remove('hidden');
+            
+            // Update summary
+            const diagEl = document.getElementById('primaryDiagnosis');
+            diagEl.className = `mb-4 p-4 rounded-xl bg-gradient-to-r ${diagnosisClass} text-white`;
+            document.getElementById('diagnosisText').textContent = diagnosis;
+            
+            document.getElementById('bmiValue').textContent = bmi.toFixed(1);
+            document.getElementById('predictedFVC').textContent = predFVC.toFixed(2);
+            document.getElementById('predictedFEV1').textContent = predFEV1.toFixed(2);
+
+            // Update severity bars
+            document.getElementById('obstructionSeverity').textContent = obstructionSeverity;
+            document.getElementById('obstructionBar').style.width = obstructionWidth;
+            document.getElementById('restrictionSeverity').textContent = restrictionSeverity;
+            document.getElementById('restrictionBar').style.width = restrictionWidth;
+            document.getElementById('diffusionSeverity').textContent = diffusionSeverity;
+            document.getElementById('diffusionBar').style.width = diffusionWidth;
+
+            // Generate analysis list
+            const analysisList = document.getElementById('analysisList');
+            analysisList.innerHTML = '';
+
+            const analyses = [
+                { label: 'FEV₁', value: fev1, predicted: predFEV1, percent: fev1Percent, unit: 'L' },
+                { label: 'FVC', value: fvc, predicted: predFVC, percent: fvcPercent, unit: 'L' },
+                { label: 'FEV₁/FVC', value: ratio, predicted: predRatio, percent: ratioPercent, unit: '%' }
+            ];
+
+            if (dlco) analyses.push({ label: 'DLCO', value: dlco, predicted: predDLCO, percent: dlcoPercent, unit: '' });
+            if (tlc) analyses.push({ label: 'TLC', value: tlc, predicted: predTLC, percent: tlcPercent, unit: 'L' });
+
+            analyses.forEach(item => {
+                const status = item.percent >= 80 ? 'normal' : item.percent >= 70 ? 'mild' : item.percent >= 60 ? 'moderate' : 'severe';
+                const colors = {
+                    normal: 'bg-green-500',
+                    mild: 'bg-yellow-500',
+                    moderate: 'bg-orange-500',
+                    severe: 'bg-red-500'
+                };
+                const labels = {
+                    normal: 'Normal',
+                    mild: 'Hafif Düşük',
+                    moderate: 'Orta Düşük',
+                    severe: 'Ağır Düşük'
+                };
+
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg';
+                div.innerHTML = `
+                    <div class="flex-1">
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium text-gray-700">${item.label}</span>
+                            <span class="text-sm text-gray-500">Beklenen: ${item.predicted.toFixed(2)} ${item.unit}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                <div class="${colors[status]} h-2 rounded-full transition-all duration-1000" style="width: ${Math.min(item.percent, 100)}%"></div>
+                            </div>
+                            <span class="text-sm font-bold w-16 text-right">${item.percent.toFixed(0)}%</span>
+                        </div>
+                    </div>
+                    <div class="ml-4 px-3 py-1 rounded-full text-xs font-medium ${status === 'normal' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+                        ${labels[status]}
+                    </div>
+                `;
+                analysisList.appendChild(div);
+            });
+
+            // Clinical interpretation
+            const clinicalText = document.getElementById('clinicalText');
+            let interpretation = [];
+
+            if (hasObstruction) {
+                interpretation.push(`<strong>Obstrüksiyon:</strong> FEV₁/FVC oranı ${ratio.toFixed(1)}% ile düşük (${predRatio.toFixed(1)}% beklenen). FEV₁ ${fev1Percent.toFixed(0)}% seviyesinde. Bu durum hava akımı limitasyonunu gösterir.`);
+                
+                if (hasDiffusionImpairment) {
+                    interpretation.push(`DLCO'daki eşlik eden düşüklük (${dlcoPercent.toFixed(0)}%) parankimal hasarı veya vasküler patolojiyi düşündürür.`);
+                } else {
+                    interpretation.push(`Korunmuş DLCO (${dlcoPercent ? dlcoPercent.toFixed(0) + '%' : 'normal'}), büyük hava yolu hastalığını (astım, KOAH) destekler.`);
+                }
+            }
+
+            if (hasRestriction) {
+                interpretation.push(`<strong>Restriksiyon:</strong> FVC ${fvcPercent.toFixed(0)}% seviyesinde düşük, ancak FEV₁/FVC oranı korunmuş. Bu durum akciğer genişlemesinin kısıtlandığını gösterir.`);
+                
+                if (hasDiffusionImpairment) {
+                    interpretation.push(`Düşük DLCO (${dlcoPercent.toFixed(0)}%) interstisyel akciğer hastalığı, pnömonit veya kardiyak patolojileri düşündürür.`);
+                } else {
+                    interpretation.push(`Normal DLCO, ekstrapulmoner restriksiyonu (kifoskolyoz, obezite, nöromusküler hastalık) destekler.`);
+                }
+            }
+
+            if (!hasObstruction && !hasRestriction && hasDiffusionImpairment) {
+                interpretation.push(`<strong>İzole DLCO Düşüklüğü:</strong> Spirometre normal ancak gaz difüzyonu bozuk. Pulmoner vasküler hastalık, erken interstisyel hastalık veya anemi düşünülmelidir.`);
+            }
+
+            if (!hasObstruction && !hasRestriction && !hasDiffusionImpairment) {
+                interpretation.push(`Tüm parametreler normal sınırlarda. Obstrüktif veya restriktif patern saptanmadı.`);
+            }
+
+            if (pef) {
+                const predPEF = gender === 'male' ? (height * 0.074) + 2.15 : (height * 0.061) + 1.53;
+                const pefPercent = (pef / predPEF) * 100;
+                interpretation.push(`PEF ${pefPercent.toFixed(0)}% seviyesinde (${pefPercent < 80 ? 'düşük' : 'normal'}).`);
+            }
+
+            clinicalText.innerHTML = interpretation.map(p => `<p>${p}</p>`).join('');
+
+            // Recommendations
+            const recList = document.getElementById('recommendationsList');
+            const recommendations = [];
+
+            if (hasObstruction) {
+                recommendations.push('Bronkodilatör reversibilite testi önerilir');
+                recommendations.push('Sigara öyküsü varlığında KOAH değerlendirmesi');
+                recommendations.push('Astım için bronkial provokasyon testleri düşünülebilir');
+            }
+
+            if (hasRestriction) {
+                recommendations.push('Göğüs HRG (yüksek rezolüsyonlu bilgisayarlı tomografi) çekilmesi');
+                recommendations.push('Plevrada patoloji ekarte edilmeli');
+                recommendations.push('Nöromusküler fonksiyon değerlendirmesi');
+            }
+
+            if (hasDiffusionImpairment) {
+                recommendations.push('6 dakika yürüme testi');
+                recommendations.push('Ekokardiyografi (pulmoner hipertansiyon açısından)');
+                recommendations.push('Yüksek rezolüsyonlu toraks tomografisi');
+            }
+
+            if (!hasObstruction && !hasRestriction && !hasDiffusionImpairment) {
+                recommendations.push('Rutin takip önerilir');
+                recommendations.push('Risk faktörlerinden kaçınılması (sigara, mesleksel maruziyet)');
+            }
+
+            recommendations.push('Klinik korelasyon ve semptom değerlendirmesi şart');
+            recommendations.push('Tekrar testi için uygun zamanlama planlanmalı');
+
+            recList.innerHTML = recommendations.map(r => `
+                <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>${r}</span>
+                </li>
+            `).join('');
+
+            // Scroll to results on mobile
+            if (window.innerWidth < 1024) {
+                document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // Register service worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,' + btoa(`
+                self.addEventListener('install', e => self.skipWaiting());
+                self.addEventListener('activate', e => e.waitUntil(clients.claim()));
+                self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => new Response('Offline'))));
+            `)).catch(() => console.log('SW registration skipped'));
+        }
+    </script>
+</body>
+</html>
